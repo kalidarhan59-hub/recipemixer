@@ -1,0 +1,1440 @@
+/* Root Design Variables */
+:root {
+  --bg-primary: #f8f6f2; /* Warm organic cream */
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f0ede9;
+  --accent-color: #4a5d4e; /* Sage/Olive Green */
+  --accent-hover: #3d4d40;
+  --accent-light: #eef2ef;
+  --secondary-color: #c87a53; /* Terracotta Orange */
+  --secondary-hover: #b46842;
+  --secondary-light: #fdf5f0;
+  --text-main: #2e2a25; /* Soft charcoal */
+  --text-sub: #7a756f; /* Muted stone grey */
+  --border-color: #e5e0d8;
+  
+  --pot-color: #35312d; /* Cast iron black */
+  --pot-inner-color: #2b2724;
+  --pot-liquid: #d88e68; /* Warm simmering stew color */
+  
+  /* Glassmorphism settings */
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  
+  --shadow-sm: 0 4px 12px rgba(46, 42, 37, 0.04);
+  --shadow-md: 0 10px 30px rgba(46, 42, 37, 0.08);
+  --shadow-lg: 0 20px 50px rgba(46, 42, 37, 0.16);
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* CSS Reset & General */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Rubik', 'Outfit', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  line-height: 1.5;
+  overflow-x: hidden;
+  padding-bottom: 40px;
+}
+
+/* Header */
+.app-header {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 16px 0;
+}
+
+.header-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-emoji {
+  font-size: 2.2rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+.logo-area h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  line-height: 1.1;
+}
+
+.tagline {
+  font-size: 0.85rem;
+  color: var(--text-sub);
+}
+
+.stats-bar {
+  display: flex;
+  gap: 12px;
+}
+
+.stat-pill {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 8px 16px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.stat-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-icon {
+  font-size: 1.2rem;
+}
+
+.stat-value {
+  font-weight: 700;
+  color: var(--accent-color);
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--text-sub);
+}
+
+/* App Container Layout */
+.app-container {
+  max-width: 1400px;
+  margin: 32px auto 0;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 350px 1fr 380px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Base Panel Styles */
+.pantry-panel, .pot-panel, .recipes-panel {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-header {
+  margin-bottom: 20px;
+}
+
+.panel-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--accent-color);
+  margin-bottom: 8px;
+}
+
+/* 1. PANTRY PANEL (Left) */
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--text-sub);
+  font-size: 0.95rem;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 10px 12px 10px 38px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-primary);
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  outline: none;
+  transition: var(--transition);
+}
+
+.search-box input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+/* Category Tabs navigation */
+.category-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+  scrollbar-width: thin;
+}
+
+.category-tabs::-webkit-scrollbar {
+  height: 4px;
+}
+
+.category-tabs::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 10px;
+}
+
+.tab-btn {
+  background: none;
+  border: 1px solid transparent;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-family: inherit;
+  font-weight: 500;
+  color: var(--text-sub);
+  border-radius: 30px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition);
+}
+
+.tab-btn:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-main);
+}
+
+.tab-btn.active {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+/* Ingredients Grid */
+.ingredients-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  overflow-y: auto;
+  max-height: 480px;
+  padding-right: 4px;
+}
+
+.ingredients-grid::-webkit-scrollbar {
+  width: 4px;
+}
+
+.ingredients-grid::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+.ingredient-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: grab;
+  user-select: none;
+  position: relative;
+  transition: var(--transition);
+}
+
+.ingredient-card:hover {
+  transform: translateY(-3px);
+  background-color: var(--bg-secondary);
+  border-color: var(--accent-color);
+  box-shadow: var(--shadow-md);
+}
+
+.ingredient-card:active {
+  cursor: grabbing;
+}
+
+.ingredient-card.dragging {
+  opacity: 0.4;
+  transform: scale(0.95);
+}
+
+.ing-emoji {
+  font-size: 1.8rem;
+  margin-bottom: 6px;
+}
+
+.ing-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 2px;
+}
+
+.ing-cal {
+  font-size: 0.75rem;
+  color: var(--text-sub);
+}
+
+.ing-add-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 18px;
+  height: 18px;
+  background-color: var(--accent-color);
+  color: white;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.ingredient-card:hover .ing-add-badge {
+  opacity: 1;
+}
+
+/* 2. COOKING POT PANEL (Center) */
+.pot-panel {
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top, var(--bg-secondary) 40%, var(--bg-primary) 100%);
+  position: relative;
+}
+
+.pot-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Cooking Pot Graphics */
+.cooking-pot-container {
+  position: relative;
+  width: 320px;
+  height: 280px;
+  margin: 20px 0 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Drag hover effect on pot */
+.cooking-pot-container.drag-over {
+  transform: scale(1.05);
+}
+
+.cooking-pot-container.drag-over .pot-rim {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 15px rgba(200, 122, 83, 0.4);
+}
+
+.pot-rim {
+  position: absolute;
+  top: 25px;
+  width: 290px;
+  height: 25px;
+  background: var(--pot-color);
+  border: 3px solid #5a544f;
+  border-radius: 50%;
+  z-index: 5;
+  box-shadow: inset 0 2px 5px rgba(255,255,255,0.2);
+}
+
+.pot-inner {
+  position: absolute;
+  top: 36px;
+  width: 280px;
+  height: 200px;
+  background: var(--pot-inner-color);
+  border-radius: 0 0 130px 130px;
+  z-index: 3;
+  overflow: hidden;
+  border: 8px solid var(--pot-color);
+  border-top: none;
+  box-shadow: inset 0 15px 30px rgba(0, 0, 0, 0.6);
+}
+
+.pot-handle {
+  position: absolute;
+  top: 60px;
+  width: 40px;
+  height: 40px;
+  border: 8px solid var(--pot-color);
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.pot-handle.left {
+  left: 2px;
+  transform: rotate(-30deg);
+}
+
+.pot-handle.right {
+  right: 2px;
+  transform: rotate(30deg);
+}
+
+.pot-stand {
+  position: absolute;
+  bottom: 22px;
+  width: 180px;
+  height: 22px;
+  background: linear-gradient(to bottom, var(--pot-color), #1b1917);
+  border-radius: 5px;
+  z-index: 1;
+}
+
+/* Simmering Liquid Animation */
+.pot-liquid {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0%; /* Dynamic height in JS */
+  background: linear-gradient(180deg, var(--pot-liquid) 0%, #aa5731 100%);
+  transition: height 0.5s ease-out;
+  border-radius: 0 0 110px 110px;
+  opacity: 0.9;
+}
+
+/* Bubbling liquid mask animation */
+.pot-liquid::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: -20px;
+  width: 140%;
+  height: 25px;
+  background: var(--pot-liquid);
+  border-radius: 40% 45% 42% 38% / 40% 45% 42% 38%;
+  animation: wave 4s infinite linear;
+}
+
+/* Bubbling animation in pot */
+.cooking-pot-container.boiling .pot-liquid::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 10%;
+  width: 80%;
+  height: 10px;
+  background-image: 
+    radial-gradient(circle, #fff 20%, transparent 20%),
+    radial-gradient(circle, #fff 20%, transparent 20%),
+    radial-gradient(circle, #fff 15%, transparent 15%);
+  background-size: 15px 15px, 20px 20px, 12px 12px;
+  background-position: 0 0, 30px 0, 80px 0;
+  animation: boilBubbles 1.2s infinite linear;
+  opacity: 0.6;
+}
+
+@keyframes wave {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes boilBubbles {
+  0% { background-position: 0 10px, 30px 12px, 80px 8px; opacity: 0; }
+  50% { opacity: 0.6; }
+  100% { background-position: 0 -15px, 30px -20px, 80px -10px; opacity: 0; }
+}
+
+/* Steam particles */
+.steam-container {
+  position: absolute;
+  top: -5px;
+  width: 100%;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.cooking-pot-container.boiling .steam-container {
+  opacity: 1;
+}
+
+.steam-particle {
+  width: 25px;
+  height: 25px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  filter: blur(6px);
+  animation: riseSteam 2.5s infinite ease-out;
+}
+
+.steam-particle.s2 {
+  animation-delay: 0.8s;
+  width: 35px;
+  height: 35px;
+}
+
+.steam-particle.s3 {
+  animation-delay: 1.6s;
+  width: 20px;
+}
+
+@keyframes riseSteam {
+  0% { transform: translateY(20px) scale(0.6); opacity: 0; }
+  20% { opacity: 0.4; }
+  80% { opacity: 0.1; }
+  100% { transform: translateY(-70px) scale(1.6); opacity: 0; }
+}
+
+/* Floating ingredients inside pot */
+.pot-items {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.pot-item-floating {
+  position: absolute;
+  font-size: 1.6rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--border-color);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  animation: bobbing 3s ease-in-out infinite alternate;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.pot-item-floating:hover {
+  transform: scale(1.15);
+  background-color: var(--secondary-light);
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 10px rgba(200, 122, 83, 0.3);
+}
+
+.pot-item-floating::after {
+  content: '×';
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 16px;
+  height: 16px;
+  background: var(--secondary-color);
+  color: white;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.pot-item-floating:hover::after {
+  opacity: 1;
+}
+
+@keyframes bobbing {
+  0% { transform: translateY(0) rotate(-5deg); }
+  100% { transform: translateY(-10px) rotate(5deg); }
+}
+
+/* Empty Pot Placeholder */
+.pot-placeholder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -45%);
+  text-align: center;
+  width: 80%;
+  color: var(--text-sub);
+  z-index: 2;
+  transition: var(--transition);
+}
+
+.placeholder-icon {
+  font-size: 3rem;
+  margin-bottom: 8px;
+  animation: spinSlow 10s linear infinite;
+}
+
+.placeholder-text-main {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #a49f98;
+}
+
+.placeholder-text-sub {
+  font-size: 0.75rem;
+  margin-top: 4px;
+  opacity: 0.8;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Pot Controls and Buttons */
+.pot-controls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.btn-secondary {
+  background-color: var(--bg-tertiary);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--border-color);
+  transform: translateY(-2px);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Live Nutrition summary on pot */
+.pot-nutrition-summary {
+  width: 100%;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.macro-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+}
+
+.macro-bar:last-child {
+  margin-bottom: 0;
+}
+
+.macro-title {
+  font-weight: 500;
+  width: 70px;
+  color: var(--text-main);
+}
+
+.progress-track {
+  flex-grow: 1;
+  height: 6px;
+  background-color: var(--bg-tertiary);
+  border-radius: 10px;
+  margin: 0 12px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 10px;
+  width: 0;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.protein-fill { background-color: var(--accent-color); }
+.fat-fill { background-color: #d5a968; }
+.carbs-fill { background-color: #89b2a2; }
+
+.macro-qty {
+  font-weight: 700;
+  width: 40px;
+  text-align: right;
+}
+
+/* 3. RECIPES PANEL (Right) */
+.recipe-match-hint {
+  font-size: 0.75rem;
+  color: var(--text-sub);
+}
+
+.recipes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  max-height: 520px;
+}
+
+.recipes-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.recipes-list::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+}
+
+/* Recipe List Card */
+.recipe-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: var(--transition);
+}
+
+.recipe-card:hover {
+  transform: translateY(-2px);
+  background-color: var(--bg-secondary);
+  border-color: var(--accent-color);
+  box-shadow: var(--shadow-md);
+}
+
+/* Perfect 100% Match glow */
+.recipe-card.perfect-match {
+  background-color: var(--accent-light);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 12px rgba(74, 93, 78, 0.15);
+}
+
+.recipe-card.perfect-match::after {
+  content: '✨ Идеальное совпадение';
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: var(--accent-color);
+  align-self: flex-start;
+  background: white;
+  padding: 2px 8px;
+  border-radius: 20px;
+  border: 1px solid var(--accent-color);
+}
+
+.recipe-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.recipe-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+/* Dynamic Match pill indicator */
+.match-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+
+.match-badge.high {
+  background-color: #eef7f0;
+  color: #277948;
+}
+
+.match-badge.med {
+  background-color: #fdf6ec;
+  color: #b06213;
+}
+
+.match-badge.low {
+  background-color: #fcf1f1;
+  color: #b33939;
+}
+
+.recipe-desc {
+  font-size: 0.8rem;
+  color: var(--text-sub);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.recipe-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--text-sub);
+  margin-top: 4px;
+}
+
+.missing-ingredients {
+  font-size: 0.75rem;
+  color: var(--secondary-color);
+  margin-top: 4px;
+}
+
+/* Floating animation details */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(3deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+
+/* 4. SIDE DRAWER DETAILS */
+.recipe-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.recipe-drawer[aria-hidden="true"] {
+  display: none;
+}
+
+.drawer-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(46, 42, 37, 0.4);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  pointer-events: auto;
+}
+
+.recipe-drawer:not([aria-hidden="true"]) .drawer-overlay {
+  opacity: 1;
+}
+
+.drawer-content {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 500px;
+  max-width: 90vw;
+  height: 100%;
+  background: var(--bg-secondary);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: auto;
+}
+
+.recipe-drawer:not([aria-hidden="true"]) .drawer-content {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  padding: 30px;
+  border-bottom: 1px solid var(--border-color);
+  position: relative;
+}
+
+.close-drawer-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.close-drawer-btn:hover {
+  background-color: var(--secondary-light);
+  color: var(--secondary-color);
+  border-color: var(--secondary-color);
+}
+
+.recipe-category-badge {
+  background: var(--accent-light);
+  color: var(--accent-color);
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.drawer-title-area h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: var(--accent-color);
+  margin-bottom: 8px;
+}
+
+#drawer-recipe-desc {
+  font-size: 0.9rem;
+  color: var(--text-sub);
+}
+
+.drawer-body {
+  padding: 30px;
+  overflow-y: auto;
+  flex-grow: 1;
+}
+
+.recipe-quick-stats {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.q-stat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--bg-primary);
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  flex: 1;
+}
+
+.q-icon { font-size: 1.4rem; }
+.q-val { font-weight: 700; display: block; font-size: 0.95rem; }
+.q-lbl { font-size: 0.75rem; color: var(--text-sub); }
+
+.drawer-section {
+  margin-bottom: 30px;
+}
+
+.drawer-section h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--accent-color);
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 8px;
+}
+
+/* Circular macro indicators in Drawer */
+.nutrition-circles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  text-align: center;
+}
+
+.nutri-circle-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.progress-ring {
+  transform: rotate(-90deg);
+}
+
+.progress-ring-circle {
+  stroke-dasharray: 213.6; /* 2 * PI * r (r=34 => 213.6) */
+  stroke-dashoffset: 213.6;
+  transition: stroke-dashoffset 0.6s ease-out;
+  stroke-linecap: round;
+}
+
+#ring-protein, #ring-fat, #ring-carbs {
+  stroke-dasharray: 188.4; /* 2 * PI * r (r=30 => 188.4) */
+  stroke-dashoffset: 188.4;
+}
+
+.circle-content {
+  position: absolute;
+  top: 40px;
+  transform: translateY(-55%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.circle-content.small-ring {
+  top: 35px;
+}
+
+.circle-val {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.circle-content.small-ring .circle-val {
+  font-size: 0.9rem;
+}
+
+.circle-unit {
+  font-size: 0.65rem;
+  color: var(--text-sub);
+  margin-top: -3px;
+}
+
+.circle-label {
+  font-size: 0.75rem;
+  color: var(--text-sub);
+  margin-top: 8px;
+}
+
+/* Ingredients Checklist in Drawer */
+.drawer-ingredients-list {
+  list-style: none;
+}
+
+.drawer-ingredients-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px dotted var(--border-color);
+  font-size: 0.9rem;
+}
+
+.drawer-ingredients-list li.missing-ing {
+  color: var(--secondary-color);
+}
+
+.ing-status-icon { margin-right: 6px; }
+
+/* Cooking Steps */
+.cooking-steps-section {
+  position: relative;
+}
+
+.steps-progress-bar-container {
+  height: 4px;
+  background-color: var(--bg-tertiary);
+  border-radius: 10px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.steps-progress-fill {
+  height: 100%;
+  background-color: var(--accent-color);
+  width: 0;
+  transition: width 0.3s;
+}
+
+.cooking-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.step-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  gap: 12px;
+  transition: var(--transition);
+}
+
+.step-card.completed {
+  opacity: 0.55;
+  background-color: var(--bg-tertiary);
+}
+
+.step-card.completed .step-text {
+  text-decoration: line-through;
+}
+
+.step-checkbox {
+  align-self: flex-start;
+  margin-top: 4px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-color);
+  cursor: pointer;
+}
+
+.step-content {
+  flex-grow: 1;
+}
+
+.step-number {
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--accent-color);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.step-text {
+  font-size: 0.88rem;
+  color: var(--text-main);
+}
+
+/* Digital timer container inside steps */
+.step-timer-wrapper {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 8px 12px;
+  border-radius: 30px;
+  align-self: flex-start;
+  width: max-content;
+}
+
+.timer-digits {
+  font-family: monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  min-width: 48px;
+}
+
+.timer-ctrl-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 50%;
+  transition: var(--transition);
+}
+
+.timer-ctrl-btn:hover {
+  background: var(--bg-primary);
+}
+
+.timer-ctrl-btn.play { color: var(--accent-color); }
+.timer-ctrl-btn.pause { color: var(--secondary-color); }
+
+/* Tab counts inside category pills */
+.tab-count {
+  font-size: 0.72rem;
+  background-color: var(--bg-tertiary);
+  color: var(--text-sub);
+  padding: 1px 6px;
+  border-radius: 20px;
+  margin-left: 6px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.tab-btn.active .tab-count {
+  background-color: rgba(255, 255, 255, 0.25);
+  color: white;
+}
+
+/* Fire glow under the pot stand */
+.pot-fire-glow {
+  position: absolute;
+  bottom: 0px;
+  width: 140px;
+  height: 35px;
+  z-index: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 6px;
+  filter: blur(2px);
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+  pointer-events: none;
+}
+
+.cooking-pot-container.boiling .pot-fire-glow {
+  opacity: 1;
+}
+
+.flame {
+  background: linear-gradient(0deg, #ff3c00 10%, #ffbb00 90%, #ffffcc 100%);
+  width: 12px;
+  height: 24px;
+  border-radius: 50% 50% 20% 20% / 60% 60% 40% 40%;
+  display: inline-block;
+  animation: flicker 1.2s infinite ease-in-out alternate;
+  box-shadow: 0 0 10px rgba(255, 60, 0, 0.4);
+}
+
+.flame.f1 {
+  animation-duration: 0.8s;
+  animation-delay: 0.1s;
+}
+
+.flame.f2 {
+  animation-duration: 1.1s;
+  animation-delay: 0.2s;
+  width: 16px;
+  height: 32px;
+  margin-bottom: -2px;
+}
+
+.flame.f3 {
+  animation-duration: 0.9s;
+  animation-delay: 0.4s;
+}
+
+@keyframes flicker {
+  0% {
+    transform: translateY(0) scaleX(1) scaleY(1) rotate(-3deg);
+    filter: brightness(1.2) drop-shadow(0 0 5px rgba(255, 60, 0, 0.6));
+  }
+  100% {
+    transform: translateY(-8px) scaleX(0.8) scaleY(1.2) rotate(3deg);
+    filter: brightness(0.9) drop-shadow(0 0 2px rgba(255, 187, 0, 0.4));
+  }
+}
+
+/* Quantity Adjuster Popover for Pot Emojis */
+.pot-qty-popover {
+  position: absolute;
+  background: var(--bg-secondary);
+  border: 1px solid var(--accent-color);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  box-shadow: var(--shadow-lg);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 155px;
+  text-align: center;
+  font-size: 0.8rem;
+  pointer-events: auto;
+  animation: popIn 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pot-qty-popover::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 12px;
+  height: 12px;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--accent-color);
+  border-bottom: 1px solid var(--accent-color);
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.85) translateY(5px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.popover-title {
+  font-weight: 600;
+  color: var(--accent-color);
+  font-size: 0.85rem;
+}
+
+.popover-ctrls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 4px 0;
+}
+
+.popover-btn {
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  transition: var(--transition);
+}
+
+.popover-btn:hover {
+  background: var(--accent-light);
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+.popover-qty-val {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+.popover-btn-delete {
+  background: var(--secondary-light);
+  border: 1px solid var(--secondary-color);
+  color: var(--secondary-color);
+  border-radius: 30px;
+  font-size: 0.75rem;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: 600;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.popover-btn-delete:hover {
+  background: var(--secondary-color);
+  color: white;
+}
+
+/* Portions Selector inside Drawer */
+.portions-selector-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--accent-light);
+  border: 1px solid rgba(74, 93, 78, 0.15);
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  margin-bottom: 24px;
+}
+
+.portions-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+.portions-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.portion-btn {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.portion-btn:hover {
+  background-color: var(--bg-tertiary);
+}
+
+.portion-btn.active {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+  color: white;
+}
+
+/* Responsive Layout */
+@media (max-width: 1200px) {
+  .app-container {
+    grid-template-columns: 320px 1fr;
+  }
+  .recipes-panel {
+    grid-column: span 2;
+    min-height: auto;
+  }
+}
+
+@media (max-width: 800px) {
+  .app-container {
+    grid-template-columns: 1fr;
+    margin-top: 16px;
+    padding: 0 16px 20px;
+  }
+  .pantry-panel, .pot-panel, .recipes-panel {
+    grid-column: span 1;
+    min-height: auto;
+  }
+  .header-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .drawer-content {
+    width: 100%;
+    max-width: 100vw;
+  }
+}

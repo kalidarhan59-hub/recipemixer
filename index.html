@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RecipeMixer - интерактивный визуальный конструктор рецептов. Добавляйте ингредиенты в котелок и находите лучшие кулинарные рецепты с расчетом КБЖУ.">
+  <title>RecipeMixer | Интерактивный кулинарный конструктор</title>
+  
+  <!-- Google Fonts: Outfit for sleek modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <span class="logo-emoji">🍳</span>
+        <div>
+          <h1>RecipeMixer</h1>
+          <p class="tagline">Ваша интерактивная визуальная кухня</p>
+        </div>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-pill" id="stat-ingredients">
+          <span class="stat-icon">🥦</span>
+          <span class="stat-value">0</span>
+          <span class="stat-label">продуктов</span>
+        </div>
+        <div class="stat-pill" id="stat-calories">
+          <span class="stat-icon">⚡</span>
+          <span class="stat-value">0</span>
+          <span class="stat-label">ккал</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="app-container">
+    
+    <!-- LEFT COLUMN: Pantry & Ingredients -->
+    <section class="pantry-panel" aria-label="Кладовая ингредиентов">
+      <div class="panel-header">
+        <h2>Ингредиенты</h2>
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="ingredient-search" placeholder="Поиск ингредиентов..." autocomplete="off">
+        </div>
+      </div>
+      
+      <!-- Category Tabs -->
+      <nav class="category-tabs" aria-label="Категории ингредиентов">
+        <button class="tab-btn active" data-category="all">Все <span class="tab-count">0</span></button>
+        <button class="tab-btn" data-category="vegetable">Овощи <span class="tab-count">0</span></button>
+        <button class="tab-btn" data-category="protein">Белки <span class="tab-count">0</span></button>
+        <button class="tab-btn" data-category="grain">Крупы <span class="tab-count">0</span></button>
+        <button class="tab-btn" data-category="dairy">Молочные <span class="tab-count">0</span></button>
+        <button class="tab-btn" data-category="other">Разное <span class="tab-count">0</span></button>
+      </nav>
+
+      <!-- Ingredients Grid -->
+      <div class="ingredients-grid" id="ingredients-container">
+        <!-- JS will render ingredient cards here -->
+      </div>
+    </section>
+
+    <!-- CENTER COLUMN: Interactive Cooking Bowl/Pot -->
+    <section class="pot-panel" aria-label="Кулинарный котелок">
+      <div class="pot-wrapper">
+        
+        <!-- The visual cooking pot -->
+        <div class="cooking-pot-container" id="cooking-pot">
+          <div class="pot-handle left"></div>
+          <div class="pot-handle right"></div>
+          
+          <!-- Inner Pot Area with liquid and steam -->
+          <div class="pot-inner">
+            <!-- Liquid effect -->
+            <div class="pot-liquid" id="pot-liquid-level"></div>
+            
+            <!-- Floating steam indicators -->
+            <div class="steam-container">
+              <span class="steam-particle s1"></span>
+              <span class="steam-particle s2"></span>
+              <span class="steam-particle s3"></span>
+            </div>
+
+            <!-- Falling items will render here dynamically -->
+            <div class="pot-items" id="pot-items-container"></div>
+            
+            <!-- Instructions Overlay inside the empty pot -->
+            <div class="pot-placeholder" id="pot-placeholder">
+              <div class="placeholder-icon">🍲</div>
+              <p class="placeholder-text-main">Котелок пуст</p>
+              <p class="placeholder-text-sub">Перетащите сюда ингредиенты или кликайте на них</p>
+            </div>
+          </div>
+          
+          <div class="pot-rim"></div>
+          <div class="pot-stand"></div>
+          
+          <!-- Fire glow underneath -->
+          <div class="pot-fire-glow" id="pot-fire-glow">
+            <span class="flame f1"></span>
+            <span class="flame f2"></span>
+            <span class="flame f3"></span>
+          </div>
+        </div>
+
+        <!-- Pot Action Buttons & Live Stats -->
+        <div class="pot-controls">
+          <button id="clear-pot-btn" class="btn btn-secondary" disabled>
+            <span class="btn-icon">🗑️</span> Очистить котелок
+          </button>
+          
+          <!-- Quick nutrition preview below the pot -->
+          <div class="pot-nutrition-summary">
+            <div class="macro-bar">
+              <span class="macro-title">Белки</span>
+              <div class="progress-track"><div class="progress-fill protein-fill" style="width: 0%"></div></div>
+              <span class="macro-qty" id="pot-protein">0г</span>
+            </div>
+            <div class="macro-bar">
+              <span class="macro-title">Жиры</span>
+              <div class="progress-track"><div class="progress-fill fat-fill" style="width: 0%"></div></div>
+              <span class="macro-qty" id="pot-fat">0г</span>
+            </div>
+            <div class="macro-bar">
+              <span class="macro-title">Углеводы</span>
+              <div class="progress-track"><div class="progress-fill carbs-fill" style="width: 0%"></div></div>
+              <span class="macro-qty" id="pot-carbs">0г</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: Recipe Suggestions -->
+    <section class="recipes-panel" aria-label="Подходящие рецепты">
+      <div class="panel-header">
+        <h2>Подходящие рецепты</h2>
+        <p class="recipe-match-hint">Рецепты подбираются на основе продуктов в котелке</p>
+      </div>
+
+      <!-- Recipes Suggestion List -->
+      <div class="recipes-list" id="recipes-list-container">
+        <!-- JS will render matching recipes here -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SIDE DRAWER: Recipe Cooking Guide & Nutrients -->
+  <aside class="recipe-drawer" id="recipe-drawer" aria-hidden="true">
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <div class="drawer-content">
+      
+      <!-- Drawer Header -->
+      <header class="drawer-header">
+        <button class="close-drawer-btn" id="close-drawer-btn" aria-label="Закрыть рецепт">&times;</button>
+        <div class="drawer-title-area">
+          <span class="recipe-category-badge" id="drawer-recipe-category">Категория</span>
+          <h2 id="drawer-recipe-name">Название рецепта</h2>
+          <p id="drawer-recipe-desc">Описание рецепта</p>
+        </div>
+      </header>
+
+      <!-- Drawer Body -->
+      <div class="drawer-body">
+        
+        <!-- Servings Selector -->
+        <div class="portions-selector-container">
+          <span class="portions-label">🧑‍🍳 Количество порций:</span>
+          <div class="portions-buttons">
+            <button class="portion-btn active" data-servings="1">1</button>
+            <button class="portion-btn" data-servings="2">2</button>
+            <button class="portion-btn" data-servings="4">4</button>
+          </div>
+        </div>
+        
+        <!-- Recipe Quick Stats -->
+        <div class="recipe-quick-stats">
+          <div class="q-stat">
+            <span class="q-icon">⏱️</span>
+            <div>
+              <span class="q-val" id="drawer-prep-time">5 мин</span>
+              <span class="q-lbl">Подготовка</span>
+            </div>
+          </div>
+          <div class="q-stat">
+            <span class="q-icon">🔥</span>
+            <div>
+              <span class="q-val" id="drawer-cook-time">15 мин</span>
+              <span class="q-lbl">Готовка</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Nutrition Analysis -->
+        <section class="drawer-section">
+          <h3>Пищевая ценность (на порцию)</h3>
+          
+          <div class="nutrition-circles-grid">
+            <!-- Calories Ring -->
+            <div class="nutri-circle-wrapper">
+              <svg class="progress-ring" width="80" height="80">
+                <circle class="progress-ring-bg" stroke="#f0ede9" stroke-width="6" fill="transparent" r="34" cx="40" cy="40"/>
+                <circle class="progress-ring-circle" id="ring-calories" stroke="#c87a53" stroke-width="6" fill="transparent" r="34" cx="40" cy="40"/>
+              </svg>
+              <div class="circle-content">
+                <span class="circle-val" id="nutri-val-calories">0</span>
+                <span class="circle-unit">ккал</span>
+              </div>
+              <span class="circle-label">Калории</span>
+            </div>
+            
+            <!-- Protein Ring -->
+            <div class="nutri-circle-wrapper">
+              <svg class="progress-ring" width="70" height="70">
+                <circle class="progress-ring-bg" stroke="#f0ede9" stroke-width="5" fill="transparent" r="30" cx="35" cy="35"/>
+                <circle class="progress-ring-circle" id="ring-protein" stroke="#5d7a68" stroke-width="5" fill="transparent" r="30" cx="35" cy="35"/>
+              </svg>
+              <div class="circle-content small-ring">
+                <span class="circle-val" id="nutri-val-protein">0</span>
+                <span class="circle-unit">г</span>
+              </div>
+              <span class="circle-label">Белки</span>
+            </div>
+
+            <!-- Fat Ring -->
+            <div class="nutri-circle-wrapper">
+              <svg class="progress-ring" width="70" height="70">
+                <circle class="progress-ring-bg" stroke="#f0ede9" stroke-width="5" fill="transparent" r="30" cx="35" cy="35"/>
+                <circle class="progress-ring-circle" id="ring-fat" stroke="#d5a968" stroke-width="5" fill="transparent" r="30" cx="35" cy="35"/>
+              </svg>
+              <div class="circle-content small-ring">
+                <span class="circle-val" id="nutri-val-fat">0</span>
+                <span class="circle-unit">г</span>
+              </div>
+              <span class="circle-label">Жиры</span>
+            </div>
+
+            <!-- Carbs Ring -->
+            <div class="nutri-circle-wrapper">
+              <svg class="progress-ring" width="70" height="70">
+                <circle class="progress-ring-bg" stroke="#f0ede9" stroke-width="5" fill="transparent" r="30" cx="35" cy="35"/>
+                <circle class="progress-ring-circle" id="ring-carbs" stroke="#89b2a2" stroke-width="5" fill="transparent" r="30" cx="35" cy="35"/>
+              </svg>
+              <div class="circle-content small-ring">
+                <span class="circle-val" id="nutri-val-carbs">0</span>
+                <span class="circle-unit">г</span>
+              </div>
+              <span class="circle-label">Углеводы</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section: Ingredients List -->
+        <section class="drawer-section">
+          <h3>Необходимые ингредиенты</h3>
+          <ul class="drawer-ingredients-list" id="drawer-ingredients-container">
+            <!-- JS will populate ingredients items here -->
+          </ul>
+        </section>
+
+        <!-- Section: Step-by-Step Cooking Guide -->
+        <section class="drawer-section cooking-steps-section">
+          <h3>Инструкция приготовления</h3>
+          <div class="steps-progress-bar-container">
+            <div class="steps-progress-fill" id="steps-progress-fill" style="width: 0%"></div>
+          </div>
+          
+          <div class="cooking-steps-list" id="drawer-steps-container">
+            <!-- JS will populate steps here -->
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </aside>
+
+  <!-- Load main script as module to support imports -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
